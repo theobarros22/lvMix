@@ -1,9 +1,9 @@
 # lvMix
 
-Mesa de produção audiovisual ao vivo em planejamento para Windows. O primeiro piloto proposto é uma entrevista com duas câmeras e dois microfones. O operador poderá trocar a câmera no ar, manter o áudio da conversa, inserir o nome do convidado e gravar e transmitir o programa simultaneamente.
+Projeto de uma mesa de produção ao vivo para Windows. O primeiro piloto é uma entrevista em 1080p30 com duas câmeras, dois microfones, vinheta, gráficos, gravação local e transmissão RTMPS.
 
-## Estado do projeto
+## Plano de execução
 
-O repositório reúne o desenho da arquitetura e os critérios de teste. O primeiro marco de implementação é gravar uma sessão com 100 cortes e verificar a continuidade do áudio e o sincronismo no arquivo resultante.
+O projeto está na fase de arquitetura. A revisão 2 organiza a construção em sete marcos, da bancada de testes ao piloto. Inclui perfis de atalhos por produção, tarjas temporizadas e sugestão de câmera por fala com controle do operador. O primeiro teste do motor será gravar 100 cortes em 30 minutos e medir a continuidade do som e o sincronismo no arquivo.
 
-[Arquitetura, escopo do piloto e plano de engenharia](docs/superpowers/plans/2026-12-05-arquitetura-lvmix.md)
+[Plano completo, contratos, tarefas dos agentes e critérios de aceitação](docs/superpowers/plans/2026-12-05-arquitetura-lvmix.md)
