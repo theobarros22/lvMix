@@ -94,6 +94,8 @@ O motor executa a ação validada por meio de SetOverlay, contando a duração d
 
 **Extensões e condições de entrada.** Para eventos com telão, começar por saída limpa em segundo monitor e composições de palestrante + apresentação. ISO precisa demonstrar escrita sustentada e sincronismo de arquivos individuais. Replay esportivo exige orçamento de memória/disco e teste de reprodução com Programa ativo. NDI, OMT, SRT, SDI/HDMI dedicados e controle físico exigem casos de uso e dispositivos/SDKs compatíveis. Múltiplos destinos, HDR, chamadas remotas e grupos de roteamento de áudio têm ensaios próprios. Corte automático por fala é evolução do modo sugestão, condicionado a aceitação editorial em sessões reais, comportamento previsível em sobreposição e retorno manual imediato. Nenhuma extensão bloqueia a entrevista do primeiro piloto.
 
+**Detalhamento M2 — preparação de fontes.** A mesa permite renomear cartões por ID e ensaiar a posição de uma vinheta na lateral. QA comprova que as duas operações preservam a imagem e o áudio do Programa e testa a tomada depois do ensaio. [Fluxo, evidência de referência e teste de bancada](../../design/mesa-e-cortes.md#preparar-fontes-e-ensaiar-uma-vinheta-m2).
+
 ## 4. Coordenação de agentes
 
 O integrador congela contratos e revisa mudanças de schema com seus consumidores. Cada frente trabalha em branch `codex/lvmix-<frente>`. Entregar SHA base/final, arquivos, instruções de reprodução, resultados esperados e obtidos, falhas conhecidas e reversão. Em cada linha, a última coluna é um prompt para despacho.
