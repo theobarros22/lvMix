@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="764" viewBox="0 0 1120 764" role="img" aria-labelledby="title desc">
+<title id="title">OBS Studio 33.0.3 vs lvMix — Comparativo Técnico e Melhorias</title>
+<desc id="desc">Comparação arquitetural entre o OBS Studio 33.0.3 (monolítico Qt e libobs sob GPLv2) e a proposta do lvMix (UI WinUI 3 desacoplada do motor C++20/GStreamer, workers isolados e pós-produção Fast Clipper integrada).</desc>
+
+<g font-family="Segoe UI, Arial, sans-serif">
+  <!-- Fundo e Cabeçalho -->
+  <rect x="0" y="0" width="1120" height="764" fill="#14171b"/>
+  <rect x="0" y="0" width="1120" height="65" fill="#1c2025"/>
+  <text x="28" y="43" font-size="31" fill="#f5f8f7" font-weight="700">lvMix</text>
+  <path d="M142 16L142 50" stroke="#485057"/>
+  <text x="160" y="40" font-size="20" fill="#e7eaee" font-weight="600">Referência OBS Studio 33.0.3 → Melhorias no lvMix</text>
+  <text x="1092" y="39" font-size="14" fill="#bec8d1" text-anchor="end">Análise via REA + código tag 33.0.3</text>
+
+  <!-- Coluna Esquerda: OBS Studio 33.0.3 -->
+  <rect x="28" y="88" width="516" height="476" rx="8" fill="#1d2228" stroke="#424951"/>
+  <text x="48" y="120" font-size="13" fill="#efbb73" font-weight="700">REFERÊNCIA ANALISADA</text>
+  <text x="48" y="146" font-size="20" fill="#f5f8f7" font-weight="600">OBS Studio 33.0.3 (Windows x64)</text>
+  <text x="48" y="166" font-size="12" fill="#a9b5bf">Licença: GPLv2 (COPYING) · Instalador NSIS x86 (193,8 MB)</text>
+  <path d="M48 182L524 182" stroke="#384047"/>
+
+  <rect x="48" y="198" width="476" height="72" rx="5" fill="#22272e" stroke="#424951"/>
+  <text x="62" y="221" font-size="14" fill="#eef2f3" font-weight="600">1. Processo Único (frontend/ Qt + libobs)</text>
+  <text x="62" y="241" font-size="12" fill="#b2bcc5">UI, docks e motor rodam juntos; travamento da UI derruba o ar.</text>
+  <text x="62" y="258" font-size="11" fill="#efbb73">Studio Mode divide a tela em dois monitores grandes.</text>
+
+  <rect x="48" y="282" width="476" height="72" rx="5" fill="#22272e" stroke="#424951"/>
+  <text x="62" y="305" font-size="14" fill="#eef2f3" font-weight="600">2. Captura &amp; Áudio (win-capture, win-wasapi, win-dshow)</text>
+  <text x="62" y="325" font-size="12" fill="#b2bcc5">DXGI Duplication, WGC, hooks de jogo e hot-plug WASAPI</text>
+  <text x="62" y="342" font-size="11" fill="#8ed6c4">Excelente referência de enumeração e perda de dispositivo.</text>
+
+  <rect x="48" y="366" width="476" height="72" rx="5" fill="#22272e" stroke="#424951"/>
+  <text x="62" y="389" font-size="14" fill="#eef2f3" font-weight="600">3. Saídas &amp; Muxing (obs-outputs, obs-ffmpeg/ffmpeg-mux)</text>
+  <text x="62" y="409" font-size="12" fill="#b2bcc5">Usa processo auxiliar ffmpeg-mux; Replay Buffer em RAM.</text>
+  <text x="62" y="426" font-size="11" fill="#b2bcc5">Sem fluxo nativo de marcação + corte vertical 9:16.</text>
+
+  <rect x="48" y="450" width="476" height="94" rx="5" fill="#3a3328" stroke="#efbb73"/>
+  <text x="62" y="473" font-size="14" fill="#efbb73" font-weight="600">4. Fronteira de Licença e Empacotamento</text>
+  <text x="62" y="493" font-size="12" fill="#e6e9ed">• Linkar libobs exige distribuir sob GPLv2 (copyleft).</text>
+  <text x="62" y="511" font-size="12" fill="#e6e9ed">• Instalador 33.0.3 é stub NSIS 32-bit x86 com payload embutido.</text>
+  <text x="62" y="529" font-size="11" fill="#efbb73">→ lvMix estuda o comportamento sem copiar ou linkar libobs.</text>
+
+  <!-- Coluna Direita: lvMix (Evolução e Melhorias) -->
+  <rect x="576" y="88" width="516" height="476" rx="8" fill="#1d2228" stroke="#7bd5a8"/>
+  <text x="596" y="120" font-size="13" fill="#81dbaf" font-weight="700">EVOLUÇÃO NO PROJETO</text>
+  <text x="596" y="146" font-size="20" fill="#f5f8f7" font-weight="600">lvMix (Arquitetura Aprimorada)</text>
+  <text x="596" y="166" font-size="12" fill="#a9b5bf">Stack independente: WinUI 3 + C++20 + GStreamer + Fast Clipper</text>
+  <path d="M596 182L1072 182" stroke="#384047"/>
+
+  <rect x="596" y="198" width="476" height="72" rx="5" fill="#1e3731" stroke="#7bd5a8"/>
+  <text x="610" y="221" font-size="14" fill="#eef8f4" font-weight="600">1. UI Desacoplada do Motor (Named Pipe v1)</text>
+  <text x="610" y="241" font-size="12" fill="#c2d9da">Fechar ou reiniciar a UI não interrompe gravação nem live.</text>
+  <text x="610" y="258" font-size="11" fill="#81dbaf">Mesa compacta: 1 Programa grande + cards 1–4 para notebook.</text>
+
+  <rect x="596" y="282" width="476" height="72" rx="5" fill="#22272e" stroke="#424951"/>
+  <text x="610" y="305" font-size="14" fill="#eef2f3" font-weight="600">2. Captura Enxuta + Hot-Plug WASAPI2</text>
+  <text x="610" y="325" font-size="12" fill="#b2bcc5">WGC/DXGI sem hooks de jogo + cartela imediata em perda de cam.</text>
+  <text x="610" y="342" font-size="11" fill="#81dbaf">Queda de mic silencia só o canal afetado mantendo o mestre.</text>
+
+  <rect x="596" y="366" width="476" height="72" rx="5" fill="#22272e" stroke="#424951"/>
+  <text x="610" y="389" font-size="14" fill="#eef2f3" font-weight="600">3. Workers Isolados + Pós-Produção 9:16 Integrada</text>
+  <text x="610" y="409" font-size="12" fill="#b2bcc5">Matroska 2 s recuperável + RTMPS isolado + decoder sem rede.</text>
+  <text x="610" y="426" font-size="11" fill="#81dbaf">Marca PTS ao vivo → Gaveta Cortes → MP4 9:16 na mesma janela.</text>
+
+  <rect x="596" y="450" width="476" height="94" rx="5" fill="#22272e" stroke="#424951"/>
+  <text x="610" y="473" font-size="14" fill="#eef2f3" font-weight="600">4. Segurança, Conta Padrão e Rollback</text>
+  <text x="610" y="493" font-size="12" fill="#b2bcc5">• Pipe com ACL do logon + chaves protegidas por DPAPI.</text>
+  <text x="610" y="511" font-size="12" fill="#b2bcc5">• Instalador x64 assinado c/ SBOM e rollback de banco SQLite.</text>
+  <text x="610" y="529" font-size="11" fill="#8ed6c4">• Regras locais em PT-BR e sugestões sem corte automático.</text>
+
+  <!-- Faixa inferior: Resumo de Ganhos -->
+  <rect x="28" y="584" width="1064" height="152" rx="8" fill="#1d2228" stroke="#384047"/>
+  <text x="48" y="614" font-size="13" fill="#8ed6c4" font-weight="700">LIÇÕES APLICADAS AO PLANO DO lvMix (M0–M6)</text>
+
+  <rect x="48" y="630" width="328" height="86" rx="5" fill="#22272e" stroke="#424951"/>
+  <text x="62" y="653" font-size="14" fill="#eef2f3" font-weight="600">Resiliência de Sessão</text>
+  <text x="62" y="673" font-size="12" fill="#b2bcc5">Separar UI e motor evita o ponto único</text>
+  <text x="62" y="691" font-size="12" fill="#b2bcc5">de falha do modelo em processo único.</text>
+
+  <rect x="396" y="630" width="328" height="86" rx="5" fill="#22272e" stroke="#424951"/>
+  <text x="410" y="653" font-size="14" fill="#eef2f3" font-weight="600">Foco no Operador Solo</text>
+  <text x="410" y="673" font-size="12" fill="#b2bcc5">Troca de fonte em 1 clique + marcação</text>
+  <text x="410" y="691" font-size="12" fill="#b2bcc5">PTS + corte 9:16 sem abrir outro app.</text>
+
+  <rect x="744" y="630" width="328" height="86" rx="5" fill="#1e3731" stroke="#7bd5a8"/>
+  <text x="758" y="653" font-size="14" fill="#eef8f4" font-weight="600">Independência Legal</text>
+  <text x="758" y="673" font-size="12" fill="#c2d9da">Implementação limpa em GStreamer</text>
+  <text x="758" y="691" font-size="12" fill="#c2d9da">evita contaminação GPLv2 de libobs.</text>
+</g>
+</svg>

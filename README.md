@@ -294,6 +294,8 @@ O desenvolvimento é dividido em marcos incrementais com **validação cruzada e
 - [Desenho da Gaveta Cortes (PNG)](docs/design/gaveta-cortes.png) · [Fonte vetorial (SVG)](docs/design/gaveta-cortes.svg)
 - [Diagrama de arquitetura do sistema (PNG)](docs/design/arquitetura-sistema.png) · [Fonte vetorial (SVG)](docs/design/arquitetura-sistema.svg)
 - [Fluxo da jornada do operador (PNG)](docs/design/fluxo-producao-cortes.png) · [Fonte vetorial (SVG)](docs/design/fluxo-producao-cortes.svg)
+- [Comparativo técnico OBS Studio 33.0.3 → lvMix (PNG)](docs/design/comparativo-obs-lvmix.png) · [Fonte vetorial (SVG)](docs/design/comparativo-obs-lvmix.svg)
+- [Análise de referência: OBS Studio 33.0.3 e melhorias no lvMix](docs/referencias/analise-obs-studio.md)
 - [Especificação da interface, integração Fast Clipper e critérios de aceitação](docs/design/mesa-e-cortes.md)
 - [Plano mestre de arquitetura e execução (Revisão 4)](docs/superpowers/plans/2026-12-05-arquitetura-lvmix.md)
 - [Handoff para execução coordenada com agentes](docs/handoff/executar-lvmix.md)
