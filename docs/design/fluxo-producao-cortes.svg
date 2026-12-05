@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="764" viewBox="0 0 1120 764" role="img" aria-labelledby="title desc">
+<title id="title">lvMix — Fluxo do Operador: Do Ao Vivo aos Cortes Verticais</title>
+<desc id="desc">Fluxo didático em seis etapas mostrando como um operador solo prepara fontes, grava, corta, marca destaques no relógio da gravação e exporta cortes verticais 9:16 na mesma janela.</desc>
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#81dbaf"/>
+  </marker>
+</defs>
+
+<g font-family="Segoe UI, Arial, sans-serif">
+  <!-- Fundo e Cabeçalho -->
+  <rect x="0" y="0" width="1120" height="764" fill="#14171b"/>
+  <rect x="0" y="0" width="1120" height="65" fill="#1c2025"/>
+  <text x="28" y="43" font-size="31" fill="#f5f8f7" font-weight="700">lvMix</text>
+  <path d="M142 16L142 50" stroke="#485057"/>
+  <text x="160" y="40" font-size="20" fill="#e7eaee" font-weight="600">Jornada do Operador</text>
+  <text x="1092" y="39" font-size="15" fill="#bec8d1" font-weight="500" text-anchor="end">Uma janela · Do preparo ao corte 9:16</text>
+
+  <!-- Faixa de Perfis -->
+  <rect x="28" y="88" width="522" height="86" rx="6" fill="#1d2228" stroke="#384047"/>
+  <text x="46" y="114" font-size="13" fill="#81dbaf" font-weight="700">PERFIL PODCAST</text>
+  <text x="46" y="138" font-size="14" fill="#eef2f3">2 Câmeras + 2 Microfones + Vinheta (1080p30 · 48 kHz)</text>
+  <text x="46" y="158" font-size="12" fill="#a9b5bf">Ex.: Entrevista com anfitrião e convidada em uma única mesa</text>
+
+  <rect x="570" y="88" width="522" height="86" rx="6" fill="#1d2228" stroke="#384047"/>
+  <text x="588" y="114" font-size="13" fill="#8ed6c4" font-weight="700">PERFIL STREAMING</text>
+  <text x="588" y="138" font-size="14" fill="#eef2f3">Câmera + Captura de Tela + Microfone + Vinheta</text>
+  <text x="588" y="158" font-size="12" fill="#a9b5bf">Ex.: Live solo alternando rosto e janela/monitor com áudio contínuo</text>
+
+  <!-- Linha 1: Etapas 1, 2, 3 -->
+  <!-- Etapa 1 -->
+  <rect x="28" y="200" width="332" height="218" rx="8" fill="#1d2228" stroke="#424951"/>
+  <rect x="46" y="218" width="32" height="26" rx="4" fill="#1e3731" stroke="#7bd5a8"/>
+  <text x="62" y="236" font-size="14" fill="#81dbaf" font-weight="700" text-anchor="middle">01</text>
+  <text x="88" y="236" font-size="17" fill="#f5f8f7" font-weight="600">Preparar &amp; Ensaiar</text>
+  <path d="M46 254L342 254" stroke="#384047"/>
+  <text x="46" y="278" font-size="13" fill="#e6e9ed">• Renomear cartão (ID permanece intacto)</text>
+  <text x="46" y="300" font-size="12" fill="#b2bcc5">  Ex.: “Câmera 2” → “Convidada”</text>
+  <text x="46" y="326" font-size="13" fill="#e6e9ed">• Ensaiar vinheta em cursor local silencioso</text>
+  <text x="46" y="348" font-size="12" fill="#b2bcc5">  Não vaza para o Programa nem altera áudio</text>
+  <rect x="46" y="368" width="296" height="32" rx="4" fill="#22272e"/>
+  <text x="58" y="389" font-size="12" fill="#8ed6c4">Atalhos conservam o vínculo pelo ID</text>
+
+  <!-- Etapa 2 -->
+  <rect x="394" y="200" width="332" height="218" rx="8" fill="#1d2228" stroke="#efbb73"/>
+  <rect x="412" y="218" width="32" height="26" rx="4" fill="#3a3328" stroke="#efbb73"/>
+  <text x="428" y="236" font-size="14" fill="#efbb73" font-weight="700" text-anchor="middle">02</text>
+  <text x="454" y="236" font-size="17" fill="#f5f8f7" font-weight="600">Prévia &amp; Corte (Take)</text>
+  <path d="M412 254L708 254" stroke="#384047"/>
+  <text x="412" y="278" font-size="13" fill="#e6e9ed">• Teclas 1–4 colocam fonte na Prévia (âmbar)</text>
+  <text x="412" y="300" font-size="12" fill="#b2bcc5">  Selecionar fonte NÃO mexe no áudio</text>
+  <text x="412" y="326" font-size="13" fill="#e6e9ed">• “Cortar para prévia” executa Take</text>
+  <text x="412" y="348" font-size="12" fill="#b2bcc5">  Corte seco (0 ms) ou dissolução (300 ms)</text>
+  <rect x="412" y="368" width="296" height="32" rx="4" fill="#3a3328"/>
+  <text x="424" y="389" font-size="12" fill="#efbb73">Áudio do mix master segue contínuo no corte</text>
+
+  <!-- Etapa 3 -->
+  <rect x="760" y="200" width="332" height="218" rx="8" fill="#1d2228" stroke="#f29a96"/>
+  <rect x="778" y="218" width="32" height="26" rx="4" fill="#382224" stroke="#f29a96"/>
+  <text x="794" y="236" font-size="14" fill="#f29a96" font-weight="700" text-anchor="middle">03</text>
+  <text x="820" y="236" font-size="17" fill="#f5f8f7" font-weight="600">Gravar &amp; Transmitir</text>
+  <path d="M778 254L1074 254" stroke="#384047"/>
+  <text x="778" y="278" font-size="13" fill="#e6e9ed">• Saídas independentes com relógio próprio</text>
+  <text x="778" y="300" font-size="12" fill="#b2bcc5">  Gravação local basta para gerar Cortes</text>
+  <text x="778" y="326" font-size="13" fill="#e6e9ed">• Segmentos Matroska 2 s + RTMPS isolado</text>
+  <text x="778" y="348" font-size="12" fill="#b2bcc5">  Queda de rede não derruba a gravação</text>
+  <rect x="778" y="368" width="296" height="32" rx="4" fill="#22272e"/>
+  <text x="790" y="389" font-size="12" fill="#f29a96">● Gravando 00:12:48 · Transmissão opcional</text>
+
+  <!-- Setas Linha 1 -->
+  <line x1="362" y1="309" x2="390" y2="309" stroke="#81dbaf" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="728" y1="309" x2="756" y2="309" stroke="#81dbaf" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Linha 2: Etapas 4, 5, 6 -->
+  <!-- Etapa 4 -->
+  <rect x="28" y="454" width="332" height="226" rx="8" fill="#1d2228" stroke="#7bd5a8"/>
+  <rect x="46" y="472" width="32" height="26" rx="4" fill="#1e3731" stroke="#7bd5a8"/>
+  <text x="62" y="490" font-size="14" fill="#81dbaf" font-weight="700" text-anchor="middle">04</text>
+  <text x="88" y="490" font-size="17" fill="#f5f8f7" font-weight="600">Marcar Destaques</text>
+  <path d="M46 508L342 508" stroke="#384047"/>
+  <text x="46" y="532" font-size="13" fill="#e6e9ed">• Um clique em “Marcar destaque” ao vivo</text>
+  <text x="46" y="554" font-size="12" fill="#b2bcc5">  Registra UUID + PTS exato do mestre gravado</text>
+  <text x="46" y="580" font-size="13" fill="#e6e9ed">• Não interrompe vídeo, áudio ou prévia</text>
+  <text x="46" y="602" font-size="12" fill="#b2bcc5">  Ex.: atMs: 32000 (“Por que começamos...”)</text>
+  <rect x="46" y="624" width="296" height="36" rx="4" fill="#235648"/>
+  <text x="194" y="647" font-size="13" fill="#eff8f4" font-weight="600" text-anchor="middle">Marcar destaque · Cortes (3)</text>
+
+  <!-- Etapa 5 -->
+  <rect x="394" y="454" width="332" height="226" rx="8" fill="#1d2228" stroke="#424951"/>
+  <rect x="412" y="472" width="32" height="26" rx="4" fill="#1e3731" stroke="#7bd5a8"/>
+  <text x="428" y="490" font-size="14" fill="#81dbaf" font-weight="700" text-anchor="middle">05</text>
+  <text x="454" y="490" font-size="17" fill="#f5f8f7" font-weight="600">Gaveta Cortes (Mesma Janela)</text>
+  <path d="M412 508L708 508" stroke="#384047"/>
+  <text x="412" y="532" font-size="13" fill="#e6e9ed">• Fecha gravação → Manifesto JSON + SHA-256</text>
+  <text x="412" y="554" font-size="12" fill="#b2bcc5">  Botão “Cortes (3)” abre lista na lateral</text>
+  <text x="412" y="580" font-size="13" fill="#e6e9ed">• Monitor do Programa continua visível</text>
+  <text x="412" y="602" font-size="12" fill="#b2bcc5">  Janela sugerida: −15 s antes / +20 s depois</text>
+  <rect x="412" y="624" width="296" height="36" rx="4" fill="#22272e" stroke="#424951"/>
+  <text x="560" y="647" font-size="12" fill="#8ed6c4" text-anchor="middle">Prévia local de edição · Nunca vai para o ar</text>
+
+  <!-- Etapa 6 -->
+  <rect x="760" y="454" width="332" height="226" rx="8" fill="#1e3731" stroke="#7bd5a8"/>
+  <rect x="778" y="472" width="32" height="26" rx="4" fill="#235648" stroke="#81dbaf"/>
+  <text x="794" y="490" font-size="14" fill="#eff8f4" font-weight="700" text-anchor="middle">06</text>
+  <text x="820" y="490" font-size="17" fill="#f5f8f7" font-weight="600">Exportar 9:16 (Fast Clipper)</text>
+  <path d="M778 508L1074 508" stroke="#2c5347"/>
+  <text x="778" y="532" font-size="13" fill="#eef8f4">• Ajustar início/fim e enquadramento</text>
+  <text x="778" y="554" font-size="12" fill="#c2d9da">  Edições persistem após fechar a janela</text>
+  <text x="778" y="580" font-size="13" fill="#eef8f4">• Worker FFmpeg gera MP4 vertical 9:16</text>
+  <text x="778" y="602" font-size="12" fill="#c2d9da">  Escrita temporária → promoção atômica</text>
+  <rect x="778" y="624" width="296" height="36" rx="4" fill="#d4ede6"/>
+  <text x="926" y="647" font-size="13" fill="#132820" font-weight="700" text-anchor="middle">Exportar corte 9:16 com áudio</text>
+
+  <!-- Setas Linha 2 -->
+  <line x1="926" y1="418" x2="926" y2="436" stroke="#81dbaf" stroke-width="2"/>
+  <line x1="926" y1="436" x2="194" y2="436" stroke="#81dbaf" stroke-width="2"/>
+  <line x1="194" y1="436" x2="194" y2="452" stroke="#81dbaf" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="362" y1="567" x2="390" y2="567" stroke="#81dbaf" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="728" y1="567" x2="756" y2="567" stroke="#81dbaf" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Rodapé informativo -->
+  <rect x="28" y="700" width="1064" height="42" rx="5" fill="#1c2025" stroke="#384047"/>
+  <text x="48" y="726" font-size="13" fill="#bec8d1">Reimportar o mesmo arquivo com o manifesto v1 preserva candidatos, aprovações e limites já editados pela chave única (recordingId, markId).</text>
+</g>
+</svg>

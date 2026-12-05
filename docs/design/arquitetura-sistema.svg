@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="764" viewBox="0 0 1120 764" role="img" aria-labelledby="title desc">
+<title id="title">lvMix — Arquitetura do Sistema</title>
+<desc id="desc">Diagrama em camadas mostrando a interface WinUI 3, o contrato IPC v1 via named pipe, o motor C++20 e GStreamer, os workers isolados, a persistência SQLite com DPAPI e a entrega para o Fast Clipper.</desc>
+<defs>
+  <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#81dbaf"/>
+  </marker>
+  <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#efbb73"/>
+  </marker>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#8ed6c4"/>
+  </marker>
+  <marker id="arrow-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#f29a96"/>
+  </marker>
+</defs>
+
+<g font-family="Segoe UI, Arial, sans-serif">
+  <!-- Fundo e Cabeçalho -->
+  <rect x="0" y="0" width="1120" height="764" fill="#14171b"/>
+  <rect x="0" y="0" width="1120" height="65" fill="#1c2025"/>
+  <text x="28" y="43" font-size="31" fill="#f5f8f7" font-weight="700">lvMix</text>
+  <path d="M142 16L142 50" stroke="#485057"/>
+  <text x="160" y="40" font-size="20" fill="#e7eaee" font-weight="600">Arquitetura do Sistema</text>
+  <text x="1092" y="39" font-size="15" fill="#bec8d1" font-weight="500" text-anchor="end">Windows 11 x64 · C++20 · WinUI 3 · GStreamer</text>
+
+  <!-- Coluna 1: Interface Desktop (apps/studio) -->
+  <rect x="28" y="90" width="230" height="450" rx="8" fill="#1d2228" stroke="#384047"/>
+  <text x="46" y="122" font-size="13" fill="#81dbaf" font-weight="700">CAMADA DE OPERAÇÃO</text>
+  <text x="46" y="146" font-size="19" fill="#f5f8f7" font-weight="600">Interface Desktop</text>
+  <text x="46" y="166" font-size="12" fill="#a9b5bf">apps/studio/ · C++ / WinUI 3</text>
+  <path d="M46 180L240 180" stroke="#384047"/>
+
+  <rect x="46" y="196" width="194" height="58" rx="5" fill="#22272e" stroke="#424951"/>
+  <text x="58" y="218" font-size="14" fill="#eef2f3" font-weight="600">Monitor Programa &amp; Prévia</text>
+  <text x="58" y="238" font-size="12" fill="#b2bcc5">Superfícies D3D11 limitadas</text>
+
+  <rect x="46" y="266" width="194" height="58" rx="5" fill="#22272e" stroke="#424951"/>
+  <text x="58" y="288" font-size="14" fill="#eef2f3" font-weight="600">Fontes, Corte &amp; Mixer</text>
+  <text x="58" y="308" font-size="12" fill="#b2bcc5">Teclas 1–4, ganho, mute, tarja</text>
+
+  <rect x="46" y="336" width="194" height="58" rx="5" fill="#22272e" stroke="#424951"/>
+  <text x="58" y="358" font-size="14" fill="#eef2f3" font-weight="600">Gaveta Cortes &amp; Destaques</text>
+  <text x="58" y="378" font-size="12" fill="#b2bcc5">Marcação no PTS + revisão 9:16</text>
+
+  <rect x="46" y="406" width="194" height="58" rx="5" fill="#1e3731" stroke="#7bd5a8"/>
+  <text x="58" y="428" font-size="14" fill="#eef8f4" font-weight="600">Resiliência de UI</text>
+  <text x="58" y="448" font-size="12" fill="#91d8b2">Fechar UI não para o Programa</text>
+
+  <text x="46" y="492" font-size="12" fill="#a9b5bf">1120×764 (compacta 1366×768)</text>
+  <text x="46" y="512" font-size="12" fill="#a9b5bf">Reconexão via GetSnapshot()</text>
+
+  <!-- Ponte IPC (contracts/v1) -->
+  <rect x="276" y="230" width="94" height="170" rx="6" fill="#22272e" stroke="#efbb73"/>
+  <text x="323" y="258" font-size="12" fill="#efbb73" font-weight="700" text-anchor="middle">IPC LOCAL</text>
+  <text x="323" y="280" font-size="12" fill="#eef2f3" font-weight="600" text-anchor="middle">contracts/v1</text>
+  <text x="323" y="304" font-size="11" fill="#b2bcc5" text-anchor="middle">Named Pipe</text>
+  <text x="323" y="322" font-size="11" fill="#b2bcc5" text-anchor="middle">ACL do logon</text>
+  <text x="323" y="346" font-size="11" fill="#b2bcc5" text-anchor="middle">JSON ≤ 64 KiB</text>
+  <text x="323" y="364" font-size="11" fill="#b2bcc5" text-anchor="middle">cmdId + rev</text>
+  <text x="323" y="382" font-size="11" fill="#91d8b2" text-anchor="middle">Idempotente</text>
+
+  <line x1="258" y1="295" x2="274" y2="295" stroke="#efbb73" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <line x1="274" y1="335" x2="258" y2="335" stroke="#81dbaf" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <line x1="370" y1="295" x2="386" y2="295" stroke="#efbb73" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <line x1="386" y1="335" x2="370" y2="335" stroke="#81dbaf" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <!-- Coluna 2: Motor Audiovisual (engine/) -->
+  <rect x="388" y="90" width="380" height="450" rx="8" fill="#1d2228" stroke="#7bd5a8"/>
+  <text x="406" y="122" font-size="13" fill="#81dbaf" font-weight="700">PROCESSO DO MOTOR (AUTÔNOMO)</text>
+  <text x="406" y="146" font-size="19" fill="#f5f8f7" font-weight="600">Motor C++20 &amp; GStreamer</text>
+  <text x="406" y="166" font-size="12" fill="#a9b5bf">engine/ · Estado autoritativo + fluxo em tempo real</text>
+  <path d="M406 180L750 180" stroke="#384047"/>
+
+  <!-- engine/session -->
+  <rect x="406" y="196" width="344" height="72" rx="5" fill="#1e3731" stroke="#7bd5a8"/>
+  <text x="420" y="219" font-size="14" fill="#eef8f4" font-weight="600">engine/session/ · Controlador Serializado</text>
+  <text x="420" y="239" font-size="12" fill="#c2d9da">SetPreview, Take (cut/dissolve), SetAudio, SetOverlay</text>
+  <text x="420" y="256" font-size="12" fill="#91d8b2">Valida revisão (STALE_REV), evita colisão (BUSY) e emite eventos</text>
+
+  <!-- engine/media -->
+  <rect x="406" y="280" width="344" height="148" rx="5" fill="#22272e" stroke="#424951"/>
+  <text x="420" y="303" font-size="14" fill="#eef2f3" font-weight="600">engine/media/ · Pipeline GStreamer 1080p30 / 48 kHz</text>
+
+  <rect x="420" y="316" width="152" height="46" rx="4" fill="#181c21" stroke="#384047"/>
+  <text x="430" y="335" font-size="12" fill="#8ed6c4" font-weight="600">Media Foundation</text>
+  <text x="430" y="352" font-size="11" fill="#b2bcc5">Captura de câmeras</text>
+
+  <rect x="584" y="316" width="152" height="46" rx="4" fill="#181c21" stroke="#384047"/>
+  <text x="594" y="335" font-size="12" fill="#8ed6c4" font-weight="600">WASAPI2</text>
+  <text x="594" y="352" font-size="11" fill="#b2bcc5">Mix de áudio e deriva</text>
+
+  <rect x="420" y="370" width="152" height="46" rx="4" fill="#181c21" stroke="#384047"/>
+  <text x="430" y="389" font-size="12" fill="#8ed6c4" font-weight="600">Direct3D 11</text>
+  <text x="430" y="406" font-size="11" fill="#b2bcc5">Compositor + tarjas</text>
+
+  <rect x="584" y="370" width="152" height="46" rx="4" fill="#181c21" stroke="#384047"/>
+  <text x="594" y="389" font-size="12" fill="#8ed6c4" font-weight="600">Relógio Monotônico</text>
+  <text x="594" y="406" font-size="11" fill="#b2bcc5">PTS único + H.264/AAC</text>
+
+  <!-- engine/automation -->
+  <rect x="406" y="440" width="344" height="82" rx="5" fill="#22272e" stroke="#424951"/>
+  <text x="420" y="463" font-size="14" fill="#eef2f3" font-weight="600">engine/automation/ · Regras Locais</text>
+  <text x="420" y="483" font-size="12" fill="#b2bcc5">Ciclo: Rascunho → Ensaio → Armado → Disparado</text>
+  <text x="420" y="502" font-size="12" fill="#efbb73">Ex.: 1ª fala no mic-b + cam-b → Tarja por 3000 ms</text>
+
+  <!-- Coluna 3: Workers Isolados (workers/) -->
+  <rect x="794" y="90" width="298" height="450" rx="8" fill="#1d2228" stroke="#384047"/>
+  <text x="812" y="122" font-size="13" fill="#8ed6c4" font-weight="700">WORKERS &amp; SAÍDAS ISOLADAS</text>
+  <text x="812" y="146" font-size="19" fill="#f5f8f7" font-weight="600">Processos Isolados</text>
+  <text x="812" y="166" font-size="12" fill="#a9b5bf">workers/ · Filas com limites de tempo/RAM</text>
+  <path d="M812 180L1074 180" stroke="#384047"/>
+
+  <rect x="812" y="196" width="262" height="72" rx="5" fill="#22272e" stroke="#424951"/>
+  <text x="824" y="218" font-size="14" fill="#eef2f3" font-weight="600">workers/decoder/</text>
+  <text x="824" y="237" font-size="12" fill="#b2bcc5">Decodifica vinhetas c/ privilégio reduzido</text>
+  <text x="824" y="254" font-size="11" fill="#8ed6c4">Sem acesso à rede · handle autorizado</text>
+
+  <rect x="812" y="280" width="262" height="80" rx="5" fill="#22272e" stroke="#f29a96"/>
+  <text x="824" y="302" font-size="14" fill="#f29a96" font-weight="600">workers/record/ · Gravação</text>
+  <text x="824" y="321" font-size="12" fill="#e6e9ed">Segmentos Matroska 2 s + quadro-chave</text>
+  <text x="824" y="338" font-size="12" fill="#b2bcc5">Montagem final + SHA-256 + manifesto v1</text>
+
+  <rect x="812" y="372" width="262" height="74" rx="5" fill="#22272e" stroke="#424951"/>
+  <text x="824" y="394" font-size="14" fill="#eef2f3" font-weight="600">workers/stream/ · RTMPS</text>
+  <text x="824" y="413" font-size="12" fill="#b2bcc5">TLS válido + descarte em rede saturada</text>
+  <text x="824" y="430" font-size="11" fill="#8ed6c4">Reconexão limpa em quadro-chave</text>
+
+  <rect x="812" y="458" width="262" height="64" rx="5" fill="#3a3328" stroke="#efbb73"/>
+  <text x="824" y="480" font-size="14" fill="#efbb73" font-weight="600">workers/assistant/ (M5)</text>
+  <text x="824" y="499" font-size="12" fill="#e6e9ed">Comandos PT-BR e sugestão de câmera</text>
+
+  <!-- Setas Motor -> Workers -->
+  <line x1="768" y1="232" x2="810" y2="232" stroke="#8ed6c4" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <line x1="768" y1="320" x2="810" y2="320" stroke="#f29a96" stroke-width="2" marker-end="url(#arrow-coral)"/>
+  <line x1="768" y1="409" x2="810" y2="409" stroke="#81dbaf" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <line x1="768" y1="490" x2="810" y2="490" stroke="#efbb73" stroke-width="2" marker-end="url(#arrow-amber)"/>
+
+  <!-- Base: Persistência/Segurança e Pós-Produção Fast Clipper -->
+  <rect x="28" y="564" width="520" height="172" rx="8" fill="#1d2228" stroke="#384047"/>
+  <text x="46" y="594" font-size="13" fill="#8ed6c4" font-weight="700">PERSISTÊNCIA &amp; SEGURANÇA (storage/ · platform/windows/)</text>
+  <rect x="46" y="610" width="236" height="108" rx="5" fill="#22272e" stroke="#424951"/>
+  <text x="58" y="633" font-size="14" fill="#eef2f3" font-weight="600">SQLite Local por Usuário</text>
+  <text x="58" y="653" font-size="12" fill="#b2bcc5">projects, inputs, scenes,</text>
+  <text x="58" y="671" font-size="12" fill="#b2bcc5">audio_routes, output_profiles</text>
+  <text x="58" y="694" font-size="11" fill="#81dbaf">Chaves estrangeiras + migração segura</text>
+
+  <rect x="296" y="610" width="234" height="108" rx="5" fill="#22272e" stroke="#424951"/>
+  <text x="308" y="633" font-size="14" fill="#eef2f3" font-weight="600">Segredos &amp; Privacidade</text>
+  <text x="308" y="653" font-size="12" fill="#b2bcc5">DPAPI no escopo do usuário</text>
+  <text x="308" y="671" font-size="12" fill="#b2bcc5">Logs sem chaves ou caminhos</text>
+  <text x="308" y="694" font-size="11" fill="#efbb73">Telemetria desligada por padrão</text>
+
+  <rect x="572" y="564" width="520" height="172" rx="8" fill="#1d2228" stroke="#7bd5a8"/>
+  <text x="590" y="594" font-size="13" fill="#81dbaf" font-weight="700">PÓS-PRODUÇÃO INTEGRADA (FAST CLIPPER)</text>
+  <rect x="590" y="610" width="234" height="108" rx="5" fill="#22272e" stroke="#424951"/>
+  <text x="602" y="633" font-size="14" fill="#eef2f3" font-weight="600">Manifesto Atômico v1</text>
+  <text x="602" y="653" font-size="12" fill="#b2bcc5">recordingId + sha256 + marks[]</text>
+  <text x="602" y="671" font-size="12" fill="#b2bcc5">Chave única (recordingId, markId)</text>
+  <text x="602" y="694" font-size="11" fill="#81dbaf">Reimportação idempotente</text>
+
+  <rect x="838" y="610" width="236" height="108" rx="5" fill="#1e3731" stroke="#7bd5a8"/>
+  <text x="850" y="633" font-size="14" fill="#eef8f4" font-weight="600">Worker Fast Clipper (FFmpeg)</text>
+  <text x="850" y="653" font-size="12" fill="#c2d9da">Janela inicial: −15 s / +20 s</text>
+  <text x="850" y="671" font-size="12" fill="#c2d9da">Enquadramento &amp; corte 9:16</text>
+  <text x="850" y="694" font-size="11" fill="#91d8b2">Escrita atômica do MP4 final</text>
+
+  <!-- Setas para baixo -->
+  <line x1="578" y1="540" x2="578" y2="562" stroke="#8ed6c4" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <line x1="943" y1="540" x2="943" y2="562" stroke="#f29a96" stroke-width="2" marker-end="url(#arrow-coral)"/>
+</g>
+</svg>

@@ -31,6 +31,10 @@ Para conferir o fim de uma vinheta, o operador abre seus detalhes na lateral da 
 
 ## Fronteira com o Fast Clipper
 
+![Gaveta Cortes e exportação vertical 9:16](gaveta-cortes.png)
+
+Desenho da gaveta lateral aberta para revisão de candidatos e exportação vertical. [Abrir fonte vetorial](gaveta-cortes.svg) · [Ver jornada completa do operador](fluxo-producao-cortes.png)
+
 Reutilizar a revisão pública `f6fc041333adec29291f74de294cee8fb2ff8fdc`. O pacote final proposto oferece uma experiência única com um motor audiovisual e um worker de pós-produção distintos. O fonte de referência e os avisos de autoria permanecem rastreáveis. A autorização dada pelo mantenedor nesta conversa contempla usar o componente no lvMix. Conferir no empacotamento as licenças dos componentes efetivamente incluídos, inclusive codecs e modelos de terceiros. [Revisão de referência](https://github.com/theobarros22/fast-clipper/tree/f6fc041333adec29291f74de294cee8fb2ff8fdc) · [Licença do componente](https://github.com/theobarros22/fast-clipper/blob/f6fc041333adec29291f74de294cee8fb2ff8fdc/LICENSE.md)
 
 | Reutilizar do Fast Clipper | Construir no lvMix |

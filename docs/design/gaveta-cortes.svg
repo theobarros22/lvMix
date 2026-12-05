@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="764" viewBox="0 0 1120 764" role="img" aria-labelledby="title desc">
+<title id="title">lvMix — Gaveta Cortes e exportação vertical 9:16</title>
+<desc id="desc">Estado da janela única do lvMix com a gaveta Cortes aberta na lateral. O monitor de Programa permanece visível com guia de enquadramento 9:16, enquanto a lateral exibe os três candidatos marcados, ajuste de início e fim e botão para exportar MP4 vertical via Fast Clipper.</desc>
+<defs>
+  <linearGradient id="wall" x2="1" y2="1" gradientUnits="objectBoundingBox">
+    <stop stop-color="#162431"/>
+    <stop offset=".53" stop-color="#356069"/>
+    <stop offset="1" stop-color="#192e3e"/>
+  </linearGradient>
+  <pattern id="slats" width="21" height="20" patternUnits="userSpaceOnUse">
+    <rect width="7" height="20" fill="#112637" opacity=".44"/>
+  </pattern>
+  <pattern id="mesh" width="7" height="7" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.5" fill="#b3bfc2" opacity=".62"/>
+  </pattern>
+  <linearGradient id="metal">
+    <stop stop-color="#0c1723"/>
+    <stop offset=".47" stop-color="#50636c"/>
+    <stop offset=".72" stop-color="#314451"/>
+    <stop offset="1" stop-color="#101d29"/>
+  </linearGradient>
+  <clipPath id="screen">
+    <rect x="28" y="107" width="660" height="372" rx="3"/>
+  </clipPath>
+</defs>
+
+<g font-family="Segoe UI, Arial, sans-serif">
+  <!-- Fundo e Cabeçalho -->
+  <rect x="0" y="0" width="1120" height="764" fill="#14171b"/>
+  <rect x="0" y="0" width="1120" height="65" fill="#1c2025"/>
+  <text x="28" y="43" font-size="31" fill="#f5f8f7" font-weight="700">lvMix</text>
+  <path d="M142 16L142 50" stroke="#485057"/>
+  <text x="160" y="40" font-size="20" fill="#e7eaee" font-weight="600">Gaveta Cortes · Fast Clipper</text>
+  <text x="1089" y="39" font-size="16" fill="#bec8d1" font-weight="500" text-anchor="end">Perfil · Podcast</text>
+
+  <!-- Barra de Status do Monitor -->
+  <text x="28" y="92" font-size="14" fill="#81dbaf" font-weight="650">●  PROGRAMA</text>
+  <text x="145" y="92" font-size="15" fill="#e6e9ed">Prévia local de edição (mestre 00:42:18)</text>
+  <text x="688" y="92" font-size="13" fill="#a9b5bf" text-anchor="end">Recorte 9:16 · 1080×1920</text>
+
+  <!-- Monitor com Guia 9:16 -->
+  <g clip-path="url(#screen)">
+    <rect x="28" y="107" width="660" height="372" fill="url(#wall)"/>
+    <rect x="28" y="107" width="340" height="380" fill="url(#slats)"/>
+    <circle cx="600" cy="160" r="88" fill="#89bfad" opacity=".13"/>
+    <circle cx="600" cy="160" r="70" stroke="#afd7bd" opacity=".33" stroke-width="2" fill="none"/>
+    <path d="M20 430L700 375V500H20Z" fill="#21313a"/>
+    <path d="M20 437L700 381" stroke="#567077" stroke-width="3"/>
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M680 155L585 159L450 272" stroke="#121d29" stroke-width="14" fill="none"/>
+      <path d="M679 172L588 176L456 282" stroke="#50626a" stroke-width="6" fill="none"/>
+      <circle cx="587" cy="168" r="15" fill="#1a2732"/>
+      <circle cx="587" cy="168" r="4" fill="#819597"/>
+      <g transform="translate(425 278) rotate(32)">
+        <rect x="-35" y="-70" width="70" height="148" rx="34" fill="url(#metal)" stroke="#14212b" stroke-width="4"/>
+        <rect x="-30" y="-65" width="60" height="80" rx="27" fill="url(#mesh)"/>
+        <path d="M-42 -2V52Q-40 98 0 102Q40 96 42 54V-2" fill="none" stroke="#141f2c" stroke-width="11"/>
+        <path d="M0 104V125" stroke="#162631" stroke-width="10"/>
+      </g>
+    </g>
+    <!-- Máscaras laterais simulando área fora do 9:16 -->
+    <rect x="28" y="107" width="225" height="372" fill="#0d1116" opacity=".55"/>
+    <rect x="463" y="107" width="225" height="372" fill="#0d1116" opacity=".55"/>
+    <!-- Moldura 9:16 -->
+    <rect x="253" y="107" width="210" height="372" fill="none" stroke="#81dbaf" stroke-width="2" stroke-dasharray="6,4"/>
+    <rect x="263" y="117" width="94" height="22" rx="4" fill="#1e3731" stroke="#7bd5a8"/>
+    <text x="310" y="132" font-size="11" fill="#eef8f4" font-weight="600" text-anchor="middle">9:16 Vertical</text>
+  </g>
+
+  <!-- Linha do tempo do candidato selecionado -->
+  <rect x="28" y="495" width="660" height="162" rx="6" fill="#1d2228" stroke="#384047"/>
+  <text x="48" y="523" font-size="15" fill="#eef2f3" font-weight="600">Candidato #02 · Por que começamos o podcast</text>
+  <text x="668" y="523" font-size="13" fill="#81dbaf" font-weight="600" text-anchor="end">00:00:17 → 00:00:52 (35 s)</text>
+
+  <!-- Barra de timeline -->
+  <rect x="48" y="544" width="620" height="14" rx="7" fill="#22272e" stroke="#424951"/>
+  <rect x="190" y="544" width="230" height="14" rx="7" fill="#235648" stroke="#81dbaf"/>
+  <!-- Marcador PTS original -->
+  <line x1="288" y1="536" x2="288" y2="566" stroke="#efbb73" stroke-width="2.5"/>
+  <circle cx="288" cy="534" r="4" fill="#efbb73"/>
+  <text x="288" y="582" font-size="11" fill="#efbb73" text-anchor="middle">Marca original · atMs: 32000</text>
+  <text x="190" y="582" font-size="11" fill="#b2bcc5" text-anchor="middle">−15 s</text>
+  <text x="420" y="582" font-size="11" fill="#b2bcc5" text-anchor="middle">+20 s</text>
+
+  <!-- Controles de edição inferiores -->
+  <rect x="48" y="600" width="190" height="40" rx="4" fill="#22272e" stroke="#424951"/>
+  <text x="62" y="624" font-size="12" fill="#e6e9ed">Início: 00:00:17.000</text>
+  <rect x="252" y="600" width="190" height="40" rx="4" fill="#22272e" stroke="#424951"/>
+  <text x="266" y="624" font-size="12" fill="#e6e9ed">Fim: 00:00:52.000</text>
+  <rect x="456" y="600" width="212" height="40" rx="4" fill="#22272e" stroke="#424951"/>
+  <text x="470" y="624" font-size="12" fill="#8ed6c4">Enquadramento: Centralizado</text>
+
+  <!-- Lateral Direita: Gaveta Cortes -->
+  <rect x="708" y="107" width="384" height="550" rx="6" fill="#1d2228" stroke="#384047"/>
+  <text x="728" y="143" font-size="22" fill="#edf1f4" font-weight="600">Cortes (3)</text>
+  <rect x="942" y="120" width="130" height="32" rx="4" fill="#30383f"/>
+  <text x="1007" y="141" font-size="12" fill="#e4ebee" font-weight="600" text-anchor="middle">Voltar à mesa</text>
+  <path d="M728 162L1072 162" stroke="#384047"/>
+
+  <!-- Candidato 1 -->
+  <rect x="728" y="178" width="344" height="84" rx="5" fill="#22272e" stroke="#424951"/>
+  <text x="744" y="203" font-size="15" fill="#eef2f3" font-weight="600">01 · Abertura e apresentação</text>
+  <text x="744" y="224" font-size="12" fill="#a9b5bf">Marca em 00:00:01 · Janela 00:00:00 → 00:00:21</text>
+  <text x="744" y="246" font-size="12" fill="#efbb73" font-weight="600">◉ Em revisão</text>
+
+  <!-- Candidato 2 (Selecionado) -->
+  <rect x="728" y="274" width="344" height="84" rx="5" fill="#1e3731" stroke="#7bd5a8"/>
+  <text x="744" y="299" font-size="15" fill="#eef8f4" font-weight="600">02 · Por que começamos o podcast</text>
+  <text x="744" y="320" font-size="12" fill="#c2d9da">Marca em 00:00:32 · Janela 00:00:17 → 00:00:52</text>
+  <text x="744" y="342" font-size="12" fill="#81dbaf" font-weight="600">● Aprovado · Pronto para exportar</text>
+
+  <!-- Candidato 3 -->
+  <rect x="728" y="370" width="344" height="84" rx="5" fill="#22272e" stroke="#424951"/>
+  <text x="744" y="395" font-size="15" fill="#eef2f3" font-weight="600">03 · Dica prática de microfone</text>
+  <text x="744" y="416" font-size="12" fill="#a9b5bf">Marca em 00:00:59 · Janela 00:00:44 → 00:01:00</text>
+  <text x="744" y="438" font-size="12" fill="#b2bcc5" font-weight="600">○ Rascunho</text>
+
+  <path d="M728 474L1072 474" stroke="#384047"/>
+  <text x="728" y="500" font-size="13" fill="#e6e9ed" font-weight="600">Saída da última exportação</text>
+  <text x="728" y="520" font-size="12" fill="#91d8b2">corte-02-vertical.mp4 · 35,0 s · 1080×1920 + áudio AAC</text>
+
+  <rect x="728" y="542" width="164" height="40" rx="4" fill="#293137"/>
+  <text x="810" y="566" font-size="12" fill="#ebedef" font-weight="600" text-anchor="middle">Reproduzir prévia</text>
+  <rect x="904" y="542" width="168" height="40" rx="4" fill="#d4ede6"/>
+  <text x="988" y="566" font-size="13" fill="#132820" font-weight="700" text-anchor="middle">Exportar 9:16</text>
+
+  <text x="728" y="616" font-size="11" fill="#a9b5bf">Monitoria local de edição · Nunca entra na mixagem do Programa.</text>
+  <text x="728" y="634" font-size="11" fill="#a9b5bf">Persistência garantida por (recordingId, markId) + SHA-256.</text>
+
+  <!-- Rodapé -->
+  <path d="M0 681L1120 681" stroke="#383f47"/>
+  <rect x="28" y="699" width="170" height="43" rx="4" fill="#293137"/>
+  <text x="113" y="726" font-size="12" fill="#b2bcc5" font-weight="650" text-anchor="middle">Gravação encerrada</text>
+  <rect x="213" y="699" width="190" height="43" rx="4" fill="#293137"/>
+  <text x="308" y="726" font-size="12" fill="#ebedef" font-weight="650" text-anchor="middle">Transmissão: Desligada</text>
+  <rect x="904" y="699" width="188" height="43" rx="4" fill="#235648"/>
+  <text x="998" y="726" font-size="12" fill="#eff8f4" font-weight="650" text-anchor="middle">Abrir pasta de cortes</text>
+</g>
+</svg>
