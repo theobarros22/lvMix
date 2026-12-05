@@ -7,7 +7,7 @@ O **lvMix** nasce para resolver um problema prático de quem produz conteúdo em
 O objetivo do lvMix é reunir **toda essa jornada em uma única janela compacta**: preparar e ensaiar fontes, alternar planos em Programa e Prévia, controlar áudio, gravar localmente com recuperação contra quedas, transmitir via RTMPS, marcar destaques no tempo exato do vídeo gravado e, ao final, revisar e exportar cortes verticais `9:16` através da integração com o **[Fast Clipper](https://github.com/theobarros22/fast-clipper/tree/f6fc041333adec29291f74de294cee8fb2ff8fdc)**.
 
 > [!NOTE]
-> **Estado atual do projeto:** em **planejamento e especificação técnica** (Revisão 3 · 5 de dezembro de 2026). Este repositório contém o desenho da interface, os contratos de comunicação, a arquitetura do motor audiovisual, a especificação da integração com o Fast Clipper e o plano de execução por marcos para implementação e homologação em hardware.
+> **Estado atual do projeto:** em **planejamento e especificação técnica** (Revisão 4 · 5 de dezembro de 2026). Este repositório contém o desenho da interface, os contratos de comunicação, a arquitetura do motor audiovisual, a especificação da integração com o Fast Clipper e o plano de execução por marcos para implementação e homologação em hardware.
 
 ---
 
@@ -281,16 +281,19 @@ O desenvolvimento é dividido em marcos incrementais com **validação cruzada e
 | **M4 · Grafismo e automação** | Modelos de tarja/cartela e regras temporais (`1–15 s`). | Duração exata (`±1 quadro`) e precedência total do controle manual. |
 | **C2 · Pós-produção na janela** | Gaveta Cortes + render vertical `9:16` com FFmpeg. | MP4 `9:16` decodificado até o fim com áudio; queda do worker preserva mestre. |
 | **M5 · Direção assistida** | Sugestão de câmera por fala e comandos em português. | Relatório de acertos; zero cortes sem confirmação do operador. |
+| **R1–R3 · Controle móvel** | Mesa touch pareada ao PC na rede do estúdio. | Testar corte, marcação, revogação e reconexão em iOS/iPadOS e Android. |
 | **M6 · Homologação e piloto** | Instalador assinado, rollback de versão/banco e ensaio real. | Reprodução independente no mesmo SHA e aceite do operador. |
 
 ---
 
 ## Mapa da documentação
 
+- [Controle móvel por tablet e celular — desenhos, pareamento e ensaio](docs/design/controle-movel.md)
+
 - [Desenho da mesa compacta (PNG)](docs/design/mesa-compacta.png) · [Fonte vetorial (SVG)](docs/design/mesa-compacta.svg)
 - [Desenho da Gaveta Cortes (PNG)](docs/design/gaveta-cortes.png) · [Fonte vetorial (SVG)](docs/design/gaveta-cortes.svg)
 - [Diagrama de arquitetura do sistema (PNG)](docs/design/arquitetura-sistema.png) · [Fonte vetorial (SVG)](docs/design/arquitetura-sistema.svg)
 - [Fluxo da jornada do operador (PNG)](docs/design/fluxo-producao-cortes.png) · [Fonte vetorial (SVG)](docs/design/fluxo-producao-cortes.svg)
 - [Especificação da interface, integração Fast Clipper e critérios de aceitação](docs/design/mesa-e-cortes.md)
-- [Plano mestre de arquitetura e execução (Revisão 3)](docs/superpowers/plans/2026-12-05-arquitetura-lvmix.md)
+- [Plano mestre de arquitetura e execução (Revisão 4)](docs/superpowers/plans/2026-12-05-arquitetura-lvmix.md)
 - [Handoff para execução coordenada com agentes](docs/handoff/executar-lvmix.md)

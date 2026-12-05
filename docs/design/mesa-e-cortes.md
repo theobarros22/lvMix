@@ -4,6 +4,8 @@
 
 Proposta de experiência para a primeira entrevista e a primeira live. O desenho é estático e editável. [Abrir fonte vetorial](mesa-compacta.svg)
 
+O computador também aceita a operação por um dispositivo pareado. [Tablet e celular no estúdio](controle-movel.md).
+
 ## Operação em um notebook
 
 O operador pode ser também o apresentador. Deve conseguir trocar de imagem, conferir os microfones e marcar uma boa fala enquanto acompanha o Programa. A referência funcional é o vMix: preparar a fonte, conferir o estado e executar a tomada. O lvMix usa uma única janela e um único monitor grande. [Guia oficial de operação](https://www.vmix.com/help29/GettingStarted.html)

@@ -1,6 +1,6 @@
 # lvMix — arquitetura e plano de execução do piloto
 
-Revisão 3 · 5 de dezembro de 2026 · Projeto em planejamento. Os marcos e valores abaixo são metas propostas para validação em bancada.
+Revisão 4 · 5 de dezembro de 2026 · Projeto em planejamento. Os marcos e valores abaixo são metas propostas para validação em bancada.
 
 ## 1. Produto, descobertas e decisões de escopo
 
@@ -24,6 +24,8 @@ Revisão 3 · 5 de dezembro de 2026 · Projeto em planejamento. Os marcos e valo
 **Decisões da bancada.** Theo confirma produção, dispositivos, GPU/driver e destino de ingestão. O agente de motor mede capacidade e define o perfil do encoder. QA registra as limitações antes de comparar os produtos. A disponibilidade comercial do nome continua em aberto devido à presença de Livemix no setor de áudio. [Digital Audio Labs](https://digitalaudio.com/livemix/)
 
 **Desenho da mesa.** Uma janela, Programa em destaque, prévia na miniatura, fontes na base, áudio e saídas na lateral. A gaveta Cortes ocupa a lateral e preserva a área de Programa. O desenho mostra gravação ativa com transmissão desligada. [Ver desenho](../../design/mesa-compacta.png) · [Especificação e contrato](../../design/mesa-e-cortes.md).
+
+**Mesa móvel.** O apresentador pode dirigir o PC pelo navegador de um tablet ou celular pareado no Wi‑Fi do estúdio. O PC continua responsável pela produção. [Desenhos, pareamento e gates R1–R3](../../design/controle-movel.md).
 
 ## 2. Arquitetura de Construção e Engenharia
 
@@ -88,7 +90,7 @@ O motor executa a ação validada por meio de SetOverlay, contando a duração d
 | M5 · Direção assistida | M2 e M4; roteiro rotulado pode ser produzido em M0 | Associar microfone e câmera. Comparar atividade por canal, calibrar fala sustentada, usar intervalo mínimo entre sugestões. Exibir sugestão com validade e permitir aceitar ou ignorar. Ensaiar pedidos em português para preparar câmera, identificação e cartela. | Relatório de acertos, atraso, sugestões duplicadas e correções editoriais. Perda do assistente preserva a operação manual. Demonstração com dois participantes. |
 | C1 · Marcação e importação | Em paralelo a M0, com mídia sintética | Especificar destaques e testar ID, tempo relativo, vínculo ao mestre e reimportação. | Três marcas em duas importações produzem três candidatos persistentes. |
 | C2 · Pós-produção na mesma janela | C1, M2 e arquivo final de M3 | Revisar limites e executar exportação vertical isolada com Fast Clipper. | Reabrir edição, exportar MP4 com áudio, encerrar worker durante render e verificar integridade do mestre. |
-| M6 · Homologação e piloto | M1–M4, C1–C2 e bancada; M5 opcional | Ensaiar podcast e streaming solo; validar licença, instalador, reversão e matriz de falhas. | Outro agente reproduz a gravação e o corte vertical do mesmo SHA e obtém aceite do operador. |
+| M6 · Homologação e piloto | M1–M4, C1–C2, R1–R3 para o piloto móvel e bancada; M5 opcional | Ensaiar podcast e streaming solo; validar licença, instalador, reversão e matriz de falhas. | Outro agente reproduz a gravação e o corte vertical do mesmo SHA e obtém aceite do operador. |
 
 **Primeiras tarefas no chat executor.** Fixar o SHA deste plano, confirmar a bancada e distribuir M0 e C1 em paralelo. M0 prova SetPreview(B), Take(B), repetição e revisão vencida. C1 usa mídia sintética, três marcas e reimportação. [Handoff para o novo chat](../../handoff/executar-lvmix.md).
 
@@ -110,6 +112,7 @@ O integrador congela contratos e revisa mudanças de schema com seus consumidore
 | Automação e assistência | `engine/automation/`, `workers/assistant/`, regra local, relógio simulado e fixtures de português. | Após M0, integre em M4–M5: “Ensaie a tarja de 3 s e a sugestão de câmera; rejeite rascunho inválido e dê precedência ao comando manual.” |
 | AppSec e release | `platform/windows/`, `workers/decoder/`, `packaging/`, fronteiras IPC, SBOM e migração reversível. | Desde M0: “Demonstre instalação limpa, proteção de segredos e restauração de uma versão compatível após atualização interrompida.” |
 | Integração Fast Clipper | C1–C2, importador idempotente, revisão persistente e exportação isolada. | “Demonstre três marcas em dois imports, edição preservada e MP4 9:16 com áudio.” |
+| Controle móvel | R1–R3, navegador responsivo, gateway LAN e sessão revogável. | “Prove tomada concorrente, reconexão sem replay e continuidade de gravação em aparelhos reais.” |
 | QA independente | `tests/integration/`, `bench/`, sinais de teste, evidências, comparação e revisão entre frentes. | Desde M0: “Reexecute no SHA integrado. Meça no arquivo/receptor, reproduza falhas e registre aprovado, reprovado ou bloqueado para cada marco.” |
 
 ## 5. Protocolo de Análise e Reanálise (Quality Gates)
@@ -124,7 +127,7 @@ O integrador congela contratos e revisa mudanças de schema com seus consumidore
 | Queda e retorno da câmera | Cartela e aviso identificam a fonte. Outra câmera selecionável. Áudio e gravação permanecem ativos. Após reconexão o PTS segue monotônico. |
 | Perda de rede e lentidão de disco | Cortar a conexão e, em ensaio separado, bloquear escrita por 30 s e simular disco cheio. A saída saudável mantém os critérios nominais. A mesa apresenta estado real. Reconexão da rede parte de quadro-chave. |
 | Encerramentos | Fechar a UI deixa o Programa ativo. Encerramento abrupto do motor permite decodificar todos os segmentos já publicados no manifesto. Alvo ≤3 s perdidos na configuração de segmentos de 2 s e disco saudável. Medir perda real e testar recuperação duas vezes, sem duplicação. |
-| Fronteiras e dados | Outro usuário e cliente remoto não comandam sessão. Certificado inválido impede streaming. Projeto inválido não aciona dispositivos ou rede. Chave sintética não aparece em logs, projeto, manifesto, linha de comando ou exportação. |
+| Fronteiras e dados | Outro usuário e cliente remoto sem pareamento não comandam sessão. O pipe só aceita processos locais. No gateway, o dispositivo aprovado só exerce as ações R2 e perde acesso ao ser revogado. Certificado inválido impede streaming. Projeto inválido não aciona dispositivos ou rede. Chave sintética não aparece em logs, projeto, manifesto, linha de comando ou exportação. |
 | Vantagem sobre vMix | Rodar cada produto 3 vezes, alternando a ordem, na mesma máquina e com os mesmos sinais. Registrar tempo até o ar, ações erradas, latência comando→saída pela captura e distribuição de amostras, informando tamanho e experiência do operador. Requerer evidência de melhora no indicador anunciado antes de declarar vantagem. |
 
 | Cenário adicional | Evidência exigida |
