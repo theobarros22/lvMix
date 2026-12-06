@@ -1,0 +1,10 @@
+build/
+bench/artifacts/
+__pycache__/
+*.pyc
+*.db
+*.exe
+*.obj
+*.o
+.vs/
+out/

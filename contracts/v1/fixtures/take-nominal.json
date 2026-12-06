@@ -1,0 +1,22 @@
+{
+  "request": {
+    "v": 1,
+    "sessionId": "s1",
+    "cmdId": "77777777-7777-4777-8777-777777777777",
+    "expectedRev": 18,
+    "op": "Take",
+    "args": {
+      "sourceId": "cam-b",
+      "transition": "cut",
+      "durationMs": 0
+    }
+  },
+  "response": {
+    "v": 1,
+    "sessionId": "s1",
+    "cmdId": "77777777-7777-4777-8777-777777777777",
+    "result": "Applied",
+    "rev": 19,
+    "programPtsNs": 8333333333
+  }
+}
