@@ -8,6 +8,8 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 enable_testing()
 
 add_subdirectory(engine/session)
+add_subdirectory(backends/libobs_probe)
+add_subdirectory(backends/gstreamer_probe)
 
 add_executable(test_session_contract
   tests/contract/test_session_contract.cpp
@@ -15,3 +17,5 @@ add_executable(test_session_contract
 target_link_libraries(test_session_contract PRIVATE lvmix_session)
 
 add_test(NAME M0_SessionContract COMMAND test_session_contract)
+add_test(NAME M0_LibobsProbe COMMAND libobs_probe)
+add_test(NAME M0_GStreamerProbe COMMAND gstreamer_probe)
