@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "git_sha": "bcf96a8f2875499309e14213d5c353ddff971d46",
+  "inventory": {
+    "os": "Windows 11 (Build 10.0.26200)",
+    "arch": "AMD64",
+    "python": "3.14.8",
+    "compiler": "clang version 23.1.4 (https://github.com/llvm/llvm-project.git 7a941dfb2877a0b8cf30323fefa85ad019e0b0f5)",
+    "ffmpeg": "ffmpeg version 9.0-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 9.0-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers",
+    "sdks": {
+      "cmake": false,
+      "msvc_vs": false,
+      "windows_sdk_10": true,
+      "libobs_installed": false,
+      "gstreamer_installed": false
+    }
+  },
+  "signals": {
+    "resolution": "1920x1080@30",
+    "duration_s": 10,
+    "verified_eof": true,
+    "sources": [
+      {
+        "label": "CAM-A",
+        "sha256": "0aeaffa1458b4c03aee99a616a254c33645ee64636ec11c494765e0a70b88cdf"
+      },
+      {
+        "label": "CAM-B",
+        "sha256": "ed5c372545f8c6e04ce4e698ddba88a74f6604d0156c97d430f67a17ae79f107"
+      }
+    ],
+    "continuous_mic": {
+      "label": "MIC-CONTINUOUS-440HZ",
+      "sha256": "6e4fb6fdb171d39b6a925dd8ae33390be97df483d4c01865d4518d0d8741bb07"
+    }
+  },
+  "pending_gates": [
+    "Bancada 30 min / 100 cortes com libobs SDK 33.0.3 instalado",
+    "Bancada 30 min / 100 cortes com GStreamer 1.x MSVC x86_64 SDK instalado",
+    "Passagem física com 2 câmeras, 2 microfones e destino RTMPS privado"
+  ]
+}
