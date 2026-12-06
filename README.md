@@ -7,7 +7,7 @@ O **lvMix** nasce para resolver um problema prático de quem produz conteúdo em
 O objetivo do lvMix é reunir **toda essa jornada em uma única janela compacta**: preparar e ensaiar fontes, alternar planos em Programa e Prévia, controlar áudio, gravar localmente com recuperação contra quedas, transmitir via RTMPS, marcar destaques no tempo exato do vídeo gravado e, ao final, revisar e exportar cortes verticais `9:16` através da integração com o **[Fast Clipper](https://github.com/theobarros22/fast-clipper/tree/f6fc041333adec29291f74de294cee8fb2ff8fdc)**.
 
 > [!NOTE]
-> **Estado atual do projeto:** em **planejamento e especificação técnica** (Revisão 4 · 5 de dezembro de 2026). Este repositório contém o desenho da interface, os contratos de comunicação, a arquitetura do motor audiovisual, a especificação da integração com o Fast Clipper e o plano de execução por marcos para implementação e homologação em hardware.
+> **Estado atual do projeto:** em **planejamento e especificação técnica** (Revisão 5 · 6 de dezembro de 2026). Este repositório contém o desenho da interface, os contratos de comunicação, a arquitetura do motor audiovisual, a especificação da integração com o Fast Clipper e o plano de execução por marcos para implementação e homologação em hardware.
 
 ---
 
@@ -100,7 +100,7 @@ A arquitetura separa claramente **apresentação**, **estado autoritativo**, **p
 - **Resiliência:** Se a UI travar ou for fechada pelo usuário, o processo do motor continua gravando e transmitindo normalmente. Ao reabrir, a UI se reconecta ao pipe local e sincroniza todo o estado via `GetSnapshot()`.
 
 ### 2. Motor Audiovisual (`engine/`)
-Implementado em **C++20 / CMake** com **GStreamer**, executando em processo próprio:
+Motor proposto em **C++20 / CMake**, com a escolha entre **GStreamer** e **libobs oficial** após a prova M0. A arquitetura abaixo descreve os componentes projetados para o processo do motor:
 - **`engine/session/` (Controlador Serializado):** Única fonte de verdade do estado da sessão. Valida revisões (`expectedRev`), garante idempotência por `cmdId` e impede comandos concorrentes durante transições (ex.: retorna `BUSY` se outro `Take` ocorrer durante uma dissolução de `300 ms`).
 - **`engine/media/` (Pipeline em Tempo Real):**
   - **Vídeo:** Captura via **Media Foundation** e composição em **Direct3D 11** (`1080p30` SDR, tarjas e cartelas).
@@ -112,7 +112,7 @@ Implementado em **C++20 / CMake** com **GStreamer**, executando em processo pró
 ### 3. Workers Isolados (`workers/`)
 O motor **nunca** bloqueia a thread de mídia esperando escrita em disco ou socket de rede:
 - **`workers/decoder/`:** Decodifica arquivos de vinheta em processo com privilégios reduzidos, sem acesso à rede e apenas com *handle* de leitura autorizado.
-- **`workers/record/`:** Grava em segmentos **Matroska (`2 s`)** com quadro-chave no intervalo. Calcula o `SHA-256` fora da thread de mídia, publica o manifesto por substituição atômica e permite recuperação e montagem de arquivo único após encerramento abrupto.
+- **`workers/record/`:** Grava em segmentos **Matroska (`2 s`)** com quadro-chave no intervalo. Esta política será confirmada ou adaptada na prova de motor M0. Persiste as marcas fora do contêiner e calcula o `SHA-256` fora da thread de mídia, publica o manifesto por substituição atômica e permite recuperação e montagem de arquivo único após encerramento abrupto.
 - **`workers/stream/`:** Envia para destino **RTMPS** com TLS válido e validação de hostname. Em rede saturada, descarta o atraso, sinaliza reconexão e retoma em quadro-chave com cabeçalhos, sem afetar a gravação local.
 - **`workers/assistant/` (Marco M5):** Interpretador opcional local para vocabulário fechado em português e detecção de atividade de fala por canal para sugerir cortes — sem jamais executar cortes ou iniciar/parar gravação/transmissão sozinho.
 
@@ -247,7 +247,7 @@ lvMix/
 │   └── v1/                  # Schemas JSON, fixtures e validação do contrato IPC e manifesto
 ├── engine/
 │   ├── session/             # Controlador serializado, máquina de estados e idempotência
-│   ├── media/               # Pipeline GStreamer (Media Foundation, WASAPI2, D3D11, H.264/AAC)
+│   ├── media/               # Backend escolhido em M0 (libobs ou GStreamer), H.264/AAC
 │   └── automation/          # Regras temporais, tarjas e vínculo câmera/microfone
 ├── workers/
 │   ├── decoder/             # Decodificador de vinhetas (privilégio reduzido, sem rede)
@@ -273,7 +273,7 @@ O desenvolvimento é dividido em marcos incrementais com **validação cruzada e
 
 | Marco | Foco principal | Evidência para avançar |
 |---|---|---|
-| **M0 · Contratos e bancada** *(início imediato)* | Build reproduzível, contrato IPC v1, sinais sintéticos (contador + flash + bipe). | Repetição idempotente de comando e recusa de `STALE_REV`. |
+| **M0 · Contratos e bancada** *(início imediato)* | ADR libobs/GStreamer, build reproduzível, contrato IPC v1, sinais sintéticos (contador + flash + bipe). | Repetição idempotente de comando e recusa de `STALE_REV`. |
 | **C1 · Marcação e importação** *(em paralelo a M0)* | Manifesto v1 e importador transacional no Fast Clipper. | 3 marcas em 2 importações geram 3 candidatos persistentes. |
 | **M1 · Programa gravado** | Compositor D3D11, 2 fontes, cortes e áudio contínuo. | 30 min com 100 cortes, A/V ≤ 50 ms e quadros perdidos ≤ 0,1%. |
 | **M2 · Mesa compacta** | UI WinUI 3 completa, atalhos, renomeação por ID e ensaio de vinheta. | Operação solo dos dois perfis em 1366×768 (125%); ensaio não vaza no ar. |
@@ -288,6 +288,8 @@ O desenvolvimento é dividido em marcos incrementais com **validação cruzada e
 
 ## Mapa da documentação
 
+- [Estudo SMIX/OBS — evidências, escolha do motor e preparação do programa](docs/references/smix-obs.md)
+
 - [Controle móvel por tablet e celular — desenhos, pareamento e ensaio](docs/design/controle-movel.md)
 
 - [Desenho da mesa compacta (PNG)](docs/design/mesa-compacta.png) · [Fonte vetorial (SVG)](docs/design/mesa-compacta.svg)
@@ -297,5 +299,5 @@ O desenvolvimento é dividido em marcos incrementais com **validação cruzada e
 - [Comparativo técnico OBS Studio 33.0.3 → lvMix (PNG)](docs/design/comparativo-obs-lvmix.png) · [Fonte vetorial (SVG)](docs/design/comparativo-obs-lvmix.svg)
 - [Análise de referência: OBS Studio 33.0.3 e melhorias no lvMix](docs/referencias/analise-obs-studio.md)
 - [Especificação da interface, integração Fast Clipper e critérios de aceitação](docs/design/mesa-e-cortes.md)
-- [Plano mestre de arquitetura e execução (Revisão 4)](docs/superpowers/plans/2026-12-05-arquitetura-lvmix.md)
+- [Plano mestre de arquitetura e execução (Revisão 5)](docs/superpowers/plans/2026-12-05-arquitetura-lvmix.md)
 - [Handoff para execução coordenada com agentes](docs/handoff/executar-lvmix.md)

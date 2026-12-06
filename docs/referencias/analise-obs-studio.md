@@ -4,6 +4,8 @@
 
 Este documento registra a análise técnica realizada sobre o **OBS Studio 33.0.3** — combinando a inspeção do instalador oficial Windows x64 via **REA (`craft-anything`)** e a leitura da árvore-fonte pública na tag `33.0.3` (`f2aa9ce69caa7239ef26660b5889de4f53d9880e`) — para extrair lições práticas de engenharia, identificar fronteiras de licença e consolidar melhorias no projeto **lvMix**.
 
+**Atualização de 6 de dezembro de 2026.** O estudo do SMIX motivou uma prova comparativa libobs/GStreamer antes de M1. A revisão 5 do plano rege essa decisão. Os diagramas já produzidos representam a proposta inicial GStreamer. [Estudo e prova de escolha do motor](../references/smix-obs.md).
+
 ---
 
 ## 1. Evidências coletadas
@@ -36,8 +38,8 @@ Este documento registra a análise técnica realizada sobre o **OBS Studio 33.0.
 | **Captura de tela e câmera** | Separa DXGI Desktop Duplication, WGC e injeção de *hooks* de jogo (`graphics-hook` / `inject-helper`). | Adotar apenas **WGC / DXGI Desktop Duplication** para captura de janela/monitor no perfil *Streaming* e **Media Foundation** para câmeras, evitando *hooks* invasivos de processo no piloto. |
 | **Áudio e perda de dispositivo** | `win-wasapi` usa `wasapi-notify` para reagir a remoção/reconexão de dispositivos sem derrubar o mixer. | Incorporar monitoramento equivalente em **WASAPI2** (`engine/media/`): se um microfone cair, silenciar apenas aquele canal, sinalizar na UI e manter os demais ativos + deriva compensada pelo relógio monotônico. |
 | **Saídas, muxing e recuperação** | Usa `ffmpeg-mux` como auxiliar externo e *Replay Buffer* em memória RAM; não possui fluxo nativo de marcação + corte vertical `9:16`. | Isolar **workers dedicados** (`workers/record/` em segmentos Matroska de `2 s` com manifesto atômico, `workers/stream/` em RTMPS com descarte seletivo em rede saturada) + integração direta com **Fast Clipper** para exportar MP4 `9:16`. |
-| **Empacotamento Windows** | Instalador `x86` NSIS (`~185 MiB`) com *payload* embutido. | Priorizar instalador `x64` nativo e assinado para **conta padrão** (`packaging/`), com SBOM explícito das DLLs do GStreamer/codecs e **rollback verificado** de aplicativo + banco SQLite (M6). |
-| **Licença** | **GPLv2** (`COPYING`). Linkar `libobs` ou plugins do OBS obriga distribuir o produto derivado sob GPLv2. | **Barreira limpa:** o lvMix não copia código nem linka `libobs`; implementa sua própria pipeline em **C++20 + GStreamer + WinUI 3**, usando o OBS apenas como referência funcional e arquitetural. |
+| **Empacotamento Windows** | Instalador `x86` NSIS (`~185 MiB`) com *payload* embutido. | Priorizar instalador `x64` nativo e assinado para **conta padrão** (`packaging/`), com SBOM explícito das DLLs e codecs do backend escolhido em M0 e **rollback verificado** de aplicativo + banco SQLite (M6). |
+| **Licença** | A árvore oficial publica COPYING e licenças por componente. A obrigação de distribuição depende da versão e dos componentes integrados. | Na revisão 5 do plano, M0 avalia libobs oficial e GStreamer, incluindo obrigações de fonte/licença e SDKs embarcados, antes de decidir o backend. |
 
 ---
 
