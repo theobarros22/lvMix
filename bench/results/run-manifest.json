@@ -1,19 +1,19 @@
 {
-  "schema": 1,
-  "git_sha": "bcf96a8f2875499309e14213d5c353ddff971d46",
+  "schema": 2,
+  "git_sha": "40caedc2d4d926eece5841cd166e08f95c0a369d",
   "inventory": {
     "os": "Windows 11 (Build 10.0.26200)",
     "arch": "AMD64",
     "python": "3.14.8",
     "compiler": "clang version 23.1.4 (https://github.com/llvm/llvm-project.git 7a941dfb2877a0b8cf30323fefa85ad019e0b0f5)",
+    "cmake": "missing",
     "ffmpeg": "ffmpeg version 9.0-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
     "ffprobe": "ffprobe version 9.0-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers",
     "sdks": {
       "cmake": false,
-      "msvc_vs": false,
       "windows_sdk_10": true,
-      "libobs_installed": false,
-      "gstreamer_installed": false
+      "libobs_installed": true,
+      "gstreamer_installed": true
     }
   },
   "signals": {
@@ -36,8 +36,8 @@
     }
   },
   "pending_gates": [
-    "Bancada 30 min / 100 cortes com libobs SDK 33.0.3 instalado",
-    "Bancada 30 min / 100 cortes com GStreamer 1.x MSVC x86_64 SDK instalado",
-    "Passagem física com 2 câmeras, 2 microfones e destino RTMPS privado"
+    "Rodada de resistência de 30 min / 100 cortes por candidato",
+    "Falhas controladas (rede cortada, disco travado 30 s, kill do processo do motor)",
+    "Passagem física com 2ª câmera, 2º microfone e destino RTMPS privado"
   ]
 }

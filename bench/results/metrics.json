@@ -1,32 +1,182 @@
 {
-  "schema": 1,
-  "git_sha": "bcf96a8f2875499309e14213d5c353ddff971d46",
+  "schema": 2,
+  "git_sha": "40caedc2d4d926eece5841cd166e08f95c0a369d",
   "m0_contract_suite": {
     "passed": true,
     "output": "[PASS] M0 SessionController contract suite (all assertions passed)"
   },
   "c1_fast_clipper_suite": {
     "passed": true,
-    "elapsed_s": 4.94
+    "elapsed_s": 9.847
   },
-  "backends": {
-    "libobs": {
-      "backend": "libobs",
-      "sdk_available": false,
-      "missing": "obs.h / obs.dll (OBS Studio SDK 33.0.3)",
-      "contract_ok": true,
-      "contract_us": 69
+  "ab_rounds_8s_4cuts": [
+    {
+      "round": "round-1",
+      "order": [
+        "gstreamer",
+        "libobs"
+      ],
+      "results": {
+        "gstreamer": {
+          "backend": "gstreamer",
+          "sdk_available": true,
+          "version": "1.28.9",
+          "chosen_encoder": "mfh264enc",
+          "aac_encoder": "avenc_aac",
+          "run_ok": true,
+          "elapsed_s": 8.81318,
+          "cpu_s": 5.79688,
+          "peak_ram_mb": 377.637,
+          "out_path": "J:/PROJETOS/lvMix/build/round-1_gstreamer.mkv",
+          "contract_ok": true,
+          "contract_us": 49,
+          "mkv": {
+            "eof_ok": true,
+            "format_duration_s": 8.433333,
+            "size_bytes": 723001,
+            "video_frames": 253,
+            "av_delta_ms": 0.0
+          }
+        },
+        "libobs": {
+          "backend": "libobs",
+          "sdk_available": true,
+          "version": "33.0.3",
+          "obs_startup": true,
+          "obs_reset_video_rc": 0,
+          "obs_reset_audio": true,
+          "has_ffmpeg_muxer": true,
+          "has_obs_x264": true,
+          "has_nvenc": true,
+          "chosen_encoder": "obs_nvenc_h264_tex",
+          "run_ok": true,
+          "elapsed_s": 9.60278,
+          "cpu_s": 2.95312,
+          "peak_ram_mb": 424.23,
+          "out_path": "J:/PROJETOS/lvMix/build/round-1_libobs.mkv",
+          "contract_ok": true,
+          "contract_us": 42,
+          "mkv": {
+            "eof_ok": true,
+            "format_duration_s": 8.0,
+            "size_bytes": 6164355,
+            "video_frames": 240,
+            "av_delta_ms": 0.0
+          }
+        }
+      }
     },
-    "gstreamer": {
-      "backend": "gstreamer",
-      "sdk_available": false,
-      "missing": "gst/gst.h / gstreamer-1.0 (GStreamer 1.x MSVC x86_64 SDK)",
-      "contract_ok": true,
-      "contract_us": 71
+    {
+      "round": "round-2",
+      "order": [
+        "libobs",
+        "gstreamer"
+      ],
+      "results": {
+        "libobs": {
+          "backend": "libobs",
+          "sdk_available": true,
+          "version": "33.0.3",
+          "obs_startup": true,
+          "obs_reset_video_rc": 0,
+          "obs_reset_audio": true,
+          "has_ffmpeg_muxer": true,
+          "has_obs_x264": true,
+          "has_nvenc": true,
+          "chosen_encoder": "obs_nvenc_h264_tex",
+          "run_ok": true,
+          "elapsed_s": 9.24754,
+          "cpu_s": 3.4375,
+          "peak_ram_mb": 427.68,
+          "out_path": "J:/PROJETOS/lvMix/build/round-2_libobs.mkv",
+          "contract_ok": true,
+          "contract_us": 41,
+          "mkv": {
+            "eof_ok": true,
+            "format_duration_s": 8.0,
+            "size_bytes": 6164578,
+            "video_frames": 240,
+            "av_delta_ms": 0.0
+          }
+        },
+        "gstreamer": {
+          "backend": "gstreamer",
+          "sdk_available": true,
+          "version": "1.28.9",
+          "chosen_encoder": "mfh264enc",
+          "aac_encoder": "avenc_aac",
+          "run_ok": true,
+          "elapsed_s": 8.95403,
+          "cpu_s": 5.54688,
+          "peak_ram_mb": 378.875,
+          "out_path": "J:/PROJETOS/lvMix/build/round-2_gstreamer.mkv",
+          "contract_ok": true,
+          "contract_us": 48,
+          "mkv": {
+            "eof_ok": true,
+            "format_duration_s": 8.466666,
+            "size_bytes": 716035,
+            "video_frames": 254,
+            "av_delta_ms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "round": "round-3",
+      "order": [
+        "gstreamer",
+        "libobs"
+      ],
+      "results": {
+        "gstreamer": {
+          "backend": "gstreamer",
+          "sdk_available": true,
+          "version": "1.28.9",
+          "chosen_encoder": "mfh264enc",
+          "aac_encoder": "avenc_aac",
+          "run_ok": true,
+          "elapsed_s": 8.74856,
+          "cpu_s": 5.54688,
+          "peak_ram_mb": 365.246,
+          "out_path": "J:/PROJETOS/lvMix/build/round-3_gstreamer.mkv",
+          "contract_ok": true,
+          "contract_us": 59,
+          "mkv": {
+            "eof_ok": true,
+            "format_duration_s": 8.4,
+            "size_bytes": 723467,
+            "video_frames": 251,
+            "av_delta_ms": 0.0
+          }
+        },
+        "libobs": {
+          "backend": "libobs",
+          "sdk_available": true,
+          "version": "33.0.3",
+          "obs_startup": true,
+          "obs_reset_video_rc": 0,
+          "obs_reset_audio": true,
+          "has_ffmpeg_muxer": true,
+          "has_obs_x264": true,
+          "has_nvenc": true,
+          "chosen_encoder": "obs_nvenc_h264_tex",
+          "run_ok": true,
+          "elapsed_s": 9.78242,
+          "cpu_s": 3.17188,
+          "peak_ram_mb": 425.836,
+          "out_path": "J:/PROJETOS/lvMix/build/round-3_libobs.mkv",
+          "contract_ok": true,
+          "contract_us": 73,
+          "mkv": {
+            "eof_ok": true,
+            "format_duration_s": 8.0,
+            "size_bytes": 6164316,
+            "video_frames": 240,
+            "av_delta_ms": 0.0
+          }
+        }
+      }
     }
-  },
-  "comparative_benchmark_30m": {
-    "status": "BLOCKED_MISSING_SDKS",
-    "reason": "libobs SDK e GStreamer 1.x MSVC SDK não estão instalados neste host; apenas contrato comum e sinais sintéticos foram executados."
-  }
+  ]
 }

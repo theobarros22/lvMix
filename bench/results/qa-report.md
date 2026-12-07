@@ -1,57 +1,44 @@
-# Relatório de QA — Bancada M0 e Regressão C1
+# Relatório de QA — Bancada M0 (3 Rodadas A/B Reais) e Regressão C1
 
-- **SHA base observado:** `bcf96a8f2875499309e14213d5c353ddff971d46`
+- **SHA base:** `40caedc2d4d926eece5841cd166e08f95c0a369d`
 - **Branch de integração:** `codex/lvmix-m0-integration`
-- **Data da execução:** 2026-12-06
+- **Data da execução:** 2026-12-07
 
-## 1. Inventário da máquina de bancada
+## 1. Inventário da máquina e SDKs instalados
 
 | Item | Valor observado |
 |---|---|
 | **SO** | Microsoft Windows 11 Home Single Language (Build `26200`) |
-| **CPU** | 13th Gen Intel Core i5-13450HX (`10C/16T`) |
-| **RAM** | `15.69 GB` |
-| **GPU 1** | NVIDIA GeForce RTX 3050 6GB Laptop GPU (Driver `32.0.16.1088`) |
-| **GPU 2** | Intel UHD Graphics (Driver `32.0.101.7088`) |
-| **Plano de energia** | Equilibrado (`381b4222-f694-41f0-9685-ff5bb260df2e`) |
-| **Compilador C++20** | `clang version 23.1.4` (`llvm-mingw`) |
-| **FFmpeg / ffprobe** | `9.0-full_build-www.gyan.dev` |
-| **Python** | `3.14.8` |
-| **Windows SDK 10** | Presente (`C:\Program Files (x86)\Windows Kits\10`) |
-| **CMake / MSVC VS** | Ausentes no `PATH` |
-| **libobs SDK (33.0.3)** | Ausente (`C:\Program Files\obs-studio` e `OBS_DEV_DIR` ausentes) |
-| **GStreamer 1.x SDK** | Ausente (`C:\gstreamer` e `GSTREAMER_1_0_ROOT_MSVC_X86_64` ausentes) |
-| **Dispositivos físicos** | `Integrated Webcam` (1 câmera), `Grupo de microfones (Intel Smart Sound)` |
+| **CPU / RAM** | Intel Core i5-13450HX (`10C/16T`) · `15.69 GB` RAM |
+| **GPU principal** | NVIDIA GeForce RTX 3050 6GB Laptop GPU (Driver `32.0.16.1088` · NVENC `13.1`) |
+| **Compilador / FFmpeg** | `clang version 23.1.4` (`llvm-mingw`) · `FFmpeg / ffprobe 9.0` |
+| **GStreamer SDK** | `1.28.9` instalado em `J:\deps\gstreamer` (`d3d11compositor`, `mfh264enc`, `audiomixer`, `splitmuxsink`, `rtmp2sink`, `x264enc`) |
+| **libobs SDK** | `33.0.3` extraído em `J:\deps\obs-studio` (`obs.dll`, `libobs-d3d11.dll`, `obs-ffmpeg.dll`, `obs-nvenc.dll`, `obs-x264.dll`, `obs-transitions.dll`) |
 
-## 2. Sinais sintéticos calibrados e verificados até EOF
+## 2. Sinais sintéticos calibrados (`1920x1080@30 / 48 kHz`, verificados até EOF)
 
-Gerados via `python bench/generate_synthetic_media.py --out-dir bench/artifacts --duration 10 --width 1920 --height 1080` e decodificados até EOF (`ffmpeg -v error -i <arquivo> -f null -`):
+| Sinal | SHA-256 |
+|---|---|
+| `CAM-A` (`source-cam-a.mp4`) | `0aeaffa1458b4c03aee99a616a254c33645ee64636ec11c494765e0a70b88cdf` |
+| `CAM-B` (`source-cam-b.mp4`) | `ed5c372545f8c6e04ce4e698ddba88a74f6604d0156c97d430f67a17ae79f107` |
+| `MIC-CONTINUOUS-440HZ` (`mic-continuous.wav`) | `6e4fb6fdb171d39b6a925dd8ae33390be97df483d4c01865d4518d0d8741bb07` |
 
-| Sinal | Formato | SHA-256 |
-|---|---|---|
-| `CAM-A` (`source-cam-a.mp4`) | `1920x1080@30` H.264 + AAC `48 kHz` estéreo, contador `pts`/`n`, flash `5 s` | `0aeaffa1458b4c03aee99a616a254c33645ee64636ec11c494765e0a70b88cdf` |
-| `CAM-B` (`source-cam-b.mp4`) | `1920x1080@30` H.264 + AAC `48 kHz` estéreo, contador `pts`/`n`, flash `5 s` | `ed5c372545f8c6e04ce4e698ddba88a74f6604d0156c97d430f67a17ae79f107` |
-| `MIC-CONTINUOUS-440HZ` (`mic-continuous.wav`) | PCM S16LE `48 kHz` estéreo `440 Hz` contínuo | `6e4fb6fdb171d39b6a925dd8ae33390be97df483d4c01865d4518d0d8741bb07` |
+## 3. Resultados das 3 rodadas alternadas A/B (`8 s / 4 cortes`)
 
-## 3. Resultados executados
+| Rodada | Backend | Encoder | Duração MKV (s) | Quadros vídeo | CPU (s) | Pico RAM (MB) | EOF OK |
+|---|---|---|---|---|---|---|---|
+| `round-1` | **GStreamer 1.28.9** | `mfh264enc` + `avenc_aac` | `8.433` | `253` | `5.80` | `377.6` | Sim |
+| `round-1` | **libobs 33.0.3** | `obs_nvenc_h264_tex` + `ffmpeg_aac` | `8.000` | `240` | `2.95` | `424.2` | Sim |
+| `round-2` | **libobs 33.0.3** | `obs_nvenc_h264_tex` + `ffmpeg_aac` | `8.000` | `240` | `3.44` | `427.7` | Sim |
+| `round-2` | **GStreamer 1.28.9** | `mfh264enc` + `avenc_aac` | `8.467` | `254` | `5.55` | `378.9` | Sim |
+| `round-3` | **GStreamer 1.28.9** | `mfh264enc` + `avenc_aac` | `8.400` | `251` | `5.55` | `365.2` | Sim |
+| `round-3` | **libobs 33.0.3** | `obs_nvenc_h264_tex` + `ffmpeg_aac` | `8.000` | `240` | `3.17` | `425.8` | Sim |
 
-| Suíte / Prova | Comando | Resultado observado |
-|---|---|---|
-| **Contrato C++20 (`M0`)** | `.\build\test_session_contract.exe` | **PASSOU** — `[PASS] M0 SessionController contract suite (all assertions passed)` |
-| **Prova `libobs` (`M0`)** | `.\build\libobs_probe.exe` | **Contrato PASSOU (`69 µs`)** · `sdk_available: false` (`obs.h / obs.dll` ausentes) |
-| **Prova `GStreamer` (`M0`)** | `.\build\gstreamer_probe.exe` | **Contrato PASSOU (`71 µs`)** · `sdk_available: false` (`gst/gst.h / gstreamer-1.0` ausentes) |
-| **Regressão Fast Clipper (`C1`)** | `python -m unittest discover -s tests/integration -p "test_*.py" -v` | **PASSOU** — `Ran 1 test in 4.94s — OK` (3 marcas, reimportação idempotente, rejeições) |
+- **Contrato C++20 (`M0`):** `[PASS] M0 SessionController contract suite (all assertions passed)` (`contract_ok: true` em todas as rodadas).
+- **Regressão Fast Clipper (`C1`):** `PASSED` em `9.847 s`.
 
-## 4. Bloqueios e ensaios pendentes para fechar a escolha de motor
+## 4. Próximos ensaios pendentes para decisão final
 
-1. **Instalar SDKs de mídia e build:**
-   - Instalar **CMake** + **GStreamer 1.0 MSVC x86_64 Development & Runtime** (`GSTREAMER_1_0_ROOT_MSVC_X86_64`).
-   - Instalar ou extrair os headers/DLLs oficiais do **libobs 33.0.3** (`OBS_DEV_DIR` ou `C:\Program Files\obs-studio`).
-2. **Recompilar com os dois SDKs ativos e executar as 3 rodadas alternadas de 30 min / 100 cortes:**
-   ```powershell
-   cmake -B build
-   cmake --build build --config Release
-   ctest --test-dir build --output-on-failure
-   ```
-3. **Passagem física e RTMPS:**
-   - Conectar 2ª câmera e 2º microfone (o notebook possui apenas 1 `Integrated Webcam`) e informar um destino RTMPS privado de ensaio para medir latência real comando→quadro, desvio A/V (`≤ 50 ms`), queda de câmera e perda em encerramento abrupto.
+1. **Resistência (`30 min / 100 cortes`):** executar `.\build\gstreamer_probe.exe --duration 1800 --cuts 100` e `.\build\libobs_probe.exe --duration 1800 --cuts 100` e medir desvio A/V (`≤ 50 ms`), deriva (`≤ 1 quadro`) e quadros perdidos (`≤ 0,1%`).
+2. **Falhas controladas:** simular queda de rede RTMPS, bloqueio de disco por `30 s` e `kill` do processo do motor medindo perda (`≤ 3 s`).
+3. **Passagem física:** conectar 2ª câmera, 2º microfone e destino RTMPS privado.
